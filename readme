@@ -1,79 +1,83 @@
-# 📋 Testes Automatizados com Cypress - ServeRest
 
-Este projeto foi desenvolvido com o objetivo de praticar e demonstrar a criação de testes automatizados end-to-end (E2E) utilizando o framework **Cypress**. Os testes abrangem tanto o frontend quanto a API da aplicação [ServeRest](https://serverest.dev/), uma plataforma simulada voltada para o estudo de automação de testes.
+# 🚀 Testes Automatizados com Cypress – ServeRest
 
----
+![Cypress](https://img.shields.io/badge/Cypress-%2300D8B6.svg?style=for-the-badge&logo=cypress&logoColor=white)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow?style=for-the-badge)
+![License](https://img.shields.io/badge/uso-educacional-blue?style=for-the-badge)
 
-## 🧪 Sobre os Testes
-
-### 🔹 Frontend
-
-Os testes de frontend acessam a interface gráfica da aplicação e validam funcionalidades como login, cadastro de usuário e redirecionamento de páginas.  
-
-#### Cenários testados:
-
-1. **Validação de elementos e login com falha**  
-   - Garante que os campos de login estejam visíveis.  
-   - Realiza tentativa de login com credenciais inválidas.  
-   - Valida mensagem de erro e se a URL permanece a mesma.
-
-2. **Cadastro de novo usuário**  
-   - Acessa a tela de cadastro.  
-   - Preenche os campos obrigatórios.  
-   - Valida mensagem de sucesso ou erro de email duplicado.  
-   - Verifica se há redirecionamento adequado após o cadastro.
-
-3. **Login com usuário existente**  
-   - Realiza login com um usuário previamente cadastrado.  
-   - Valida redirecionamento correto para a área administrativa.
+Este repositório foi criado para demonstrar e praticar testes automatizados de ponta a ponta (**E2E**) com o **Cypress**, abrangendo **frontend** e **API** da aplicação [ServeRest](https://serverest.dev/).
 
 ---
 
-### 🔹 API
+## 🧪 O que está sendo testado?
 
-Os testes de API interagem diretamente com os endpoints da aplicação, sem interface gráfica.
+### 🖥️ Frontend
 
-#### Cenários testados:
+Testes na interface web validando cenários completos de login, cadastro e redirecionamento.
 
-1. **Listagem de usuários**  
-   - Envia requisição GET para `/usuarios`.  
-   - Valida estrutura da resposta, status e propriedades esperadas.
+#### ✅ Cenários:
 
-2. **Cadastro de usuário via API**  
-   - Envia requisição POST para `/usuarios`.  
-   - Valida sucesso ou falha de cadastro (email duplicado).  
-   - Armazena o `_id` retornado para uso posterior.
+1. **Login inválido**
+   - Verifica campos visíveis
+   - Tenta login com credenciais erradas
+   - Valida a mensagem de erro e a permanência na URL correta
 
-3. **Login via API**  
-   - Envia requisição POST para `/login`.  
-   - Valida retorno do token de autenticação.
+2. **Cadastro de usuário**
+   - Acessa tela de cadastro
+   - Preenche dados obrigatórios
+   - Valida sucesso ou falha por email duplicado
+   - Confirma redirecionamento ou permanência na tela
+
+3. **Login válido**
+   - Login com usuário real
+   - Validação de redirecionamento para `/admin/home`
 
 ---
 
-## ▶️ Como Executar
+### 🔌 API
 
-### Pré-requisitos
+Testes diretos nos endpoints da [API REST do ServeRest](https://serverest.dev/#/).
 
-- Node.js (versão 16 ou superior)
-- NPM (geralmente instalado com o Node)
+#### ✅ Cenários:
 
-### Instalação
+1. **GET /usuarios**
+   - Valida status, corpo e estrutura da resposta
+
+2. **POST /usuarios**
+   - Cadastra novo usuário
+   - Verifica sucesso ou falha (email duplicado)
+   - Captura o `_id` do usuário criado
+
+3. **POST /login**
+   - Realiza login com usuário válido
+   - Valida presença do `token` no retorno
+
+---
+
+## ⚙️ Como executar o projeto
+
+### 📌 Pré-requisitos
+
+- Node.js (v16 ou superior)
+- npm (gerenciado com o Node)
+
+### 💻 Instalação
 
 ```bash
-git clone https://github.com/seu-usuario/seu-repositorio.git
-cd seu-repositorio
+git clone https://github.com/gabrielbonni/serverest-tests-cypress.git
+cd serverest-tests-cypress
 npm install
 ```
 
-### Rodando os testes
+### ▶️ Executando os testes
 
-#### Modo interativo (com interface):
+#### 🖼️ Modo interativo (com interface gráfica):
 
 ```bash
 npx cypress open
 ```
 
-#### Modo headless (linha de comando):
+#### 💻 Modo headless (via terminal):
 
 ```bash
 npx cypress run
@@ -81,37 +85,39 @@ npx cypress run
 
 ---
 
-## 📁 Estrutura do Projeto
+## 🗂️ Estrutura de pastas
 
 ```
 cypress/
 ├── e2e/
-│   ├── frontend.spec.js   # Testes de interface (UI)
-│   └── api.spec.js        # Testes de API
+│   ├── frontend.spec.js     # Testes de interface (UI)
+│   └── api.spec.js          # Testes da API REST
 ├── support/
-│   └── e2e.js             # Arquivo de suporte aos testes
+│   └── e2e.js               # Setup global dos testes
 ```
 
 ---
 
-## ✅ Boas Práticas Adotadas
+## 📌 Boas práticas adotadas
 
-- Escrita clara dos testes, com nomes descritivos para cada cenário.
-- Validações de URL feitas com `should('eq', ...)` para garantir exatidão.
-- Cobertura de casos positivos e negativos.
-- Mensagens de log úteis para debugging.
-- Uso de `beforeEach` para limpar estado entre os testes.
+- Nomes claros e descritivos para os testes
+- Cobertura de caminhos positivos e negativos
+- Validações de mensagens e URLs com precisão
+- Logs de apoio para depuração (`cy.log`)
+- Separação clara de testes de API e UI
 
 ---
 
 ## 👨‍💻 Autor
 
-Desenvolvido por **Gabriel Bonni** — QA Engineer  
-[LinkedIn](https://www.linkedin.com/in/seu-linkedin/) · [GitHub](https://github.com/seu-usuario)
+Desenvolvido por **Gabriel Bonni**  
+💼 [LinkedIn](https://www.linkedin.com/in/gabrielbonni)  
+💻 [GitHub](https://github.com/gabrielbonni)
 
 ---
 
-## 📝 Licença
+## 📄 Licença
 
-Este projeto é livre para fins de estudo e aprendizado.  
-A aplicação [ServeRest](https://serverest.dev/) é mantida por comunidades e instrutores de testes.
+Projeto livre para fins **de testes e de aprendizado**.  
+
+---
