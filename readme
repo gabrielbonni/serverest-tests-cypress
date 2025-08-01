@@ -1,0 +1,117 @@
+# 📋 Testes Automatizados com Cypress - ServeRest
+
+Este projeto foi desenvolvido com o objetivo de praticar e demonstrar a criação de testes automatizados end-to-end (E2E) utilizando o framework **Cypress**. Os testes abrangem tanto o frontend quanto a API da aplicação [ServeRest](https://serverest.dev/), uma plataforma simulada voltada para o estudo de automação de testes.
+
+---
+
+## 🧪 Sobre os Testes
+
+### 🔹 Frontend
+
+Os testes de frontend acessam a interface gráfica da aplicação e validam funcionalidades como login, cadastro de usuário e redirecionamento de páginas.  
+
+#### Cenários testados:
+
+1. **Validação de elementos e login com falha**  
+   - Garante que os campos de login estejam visíveis.  
+   - Realiza tentativa de login com credenciais inválidas.  
+   - Valida mensagem de erro e se a URL permanece a mesma.
+
+2. **Cadastro de novo usuário**  
+   - Acessa a tela de cadastro.  
+   - Preenche os campos obrigatórios.  
+   - Valida mensagem de sucesso ou erro de email duplicado.  
+   - Verifica se há redirecionamento adequado após o cadastro.
+
+3. **Login com usuário existente**  
+   - Realiza login com um usuário previamente cadastrado.  
+   - Valida redirecionamento correto para a área administrativa.
+
+---
+
+### 🔹 API
+
+Os testes de API interagem diretamente com os endpoints da aplicação, sem interface gráfica.
+
+#### Cenários testados:
+
+1. **Listagem de usuários**  
+   - Envia requisição GET para `/usuarios`.  
+   - Valida estrutura da resposta, status e propriedades esperadas.
+
+2. **Cadastro de usuário via API**  
+   - Envia requisição POST para `/usuarios`.  
+   - Valida sucesso ou falha de cadastro (email duplicado).  
+   - Armazena o `_id` retornado para uso posterior.
+
+3. **Login via API**  
+   - Envia requisição POST para `/login`.  
+   - Valida retorno do token de autenticação.
+
+---
+
+## ▶️ Como Executar
+
+### Pré-requisitos
+
+- Node.js (versão 16 ou superior)
+- NPM (geralmente instalado com o Node)
+
+### Instalação
+
+```bash
+git clone https://github.com/seu-usuario/seu-repositorio.git
+cd seu-repositorio
+npm install
+```
+
+### Rodando os testes
+
+#### Modo interativo (com interface):
+
+```bash
+npx cypress open
+```
+
+#### Modo headless (linha de comando):
+
+```bash
+npx cypress run
+```
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+cypress/
+├── e2e/
+│   ├── frontend.spec.js   # Testes de interface (UI)
+│   └── api.spec.js        # Testes de API
+├── support/
+│   └── e2e.js             # Arquivo de suporte aos testes
+```
+
+---
+
+## ✅ Boas Práticas Adotadas
+
+- Escrita clara dos testes, com nomes descritivos para cada cenário.
+- Validações de URL feitas com `should('eq', ...)` para garantir exatidão.
+- Cobertura de casos positivos e negativos.
+- Mensagens de log úteis para debugging.
+- Uso de `beforeEach` para limpar estado entre os testes.
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por **Gabriel Bonni** — QA Engineer  
+[LinkedIn](https://www.linkedin.com/in/seu-linkedin/) · [GitHub](https://github.com/seu-usuario)
+
+---
+
+## 📝 Licença
+
+Este projeto é livre para fins de estudo e aprendizado.  
+A aplicação [ServeRest](https://serverest.dev/) é mantida por comunidades e instrutores de testes.
